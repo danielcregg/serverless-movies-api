@@ -1,14 +1,36 @@
 // Auto-generated box office data
-// Last updated: 2026-11-23T20:44:58.275Z
+// Last updated: 2026-11-30T21:50:28.160Z
 
 let boxOfficeData = {
-  "lastUpdated": "2026-11-23T20:44:58.275Z",
+  "lastUpdated": "2026-11-30T21:50:28.160Z",
   "region": "Ireland",
   "source": "The Movie Database (TMDB)",
   "movies": [
     {
-      "id": 1726,
+      "id": 1300968,
       "rank": 1,
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "year": 2026,
+      "releaseDate": "2026-11-18",
+      "genre": [
+        "Science Fiction",
+        "Action",
+        "Adventure"
+      ],
+      "director": "Francis Lawrence",
+      "rating": 7.7,
+      "voteCount": 481,
+      "popularity": 314.3,
+      "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+      "posterPath": "https://image.tmdb.org/t/p/w500/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+      "backdropPath": "https://image.tmdb.org/t/p/original/3JCU7NkZeljHmEVgGGhfWouuewP.jpg",
+      "runtime": 159,
+      "budget": 185000000,
+      "revenue": 419181000
+    },
+    {
+      "id": 1726,
+      "rank": 2,
       "title": "Iron Man",
       "year": 2008,
       "releaseDate": "2008-05-02",
@@ -19,8 +41,8 @@ let boxOfficeData = {
       ],
       "director": "Jon Favreau",
       "rating": 7.7,
-      "voteCount": 29254,
-      "popularity": 2291.4,
+      "voteCount": 29327,
+      "popularity": 309.9,
       "overview": "After being held captive in an Afghan cave, billionaire engineer Tony Stark creates a unique weaponized suit of armor to fight evil.",
       "posterPath": "https://image.tmdb.org/t/p/w500/78lPtwv72eTNqFW9COBYI0dWDJa.jpg",
       "backdropPath": "https://image.tmdb.org/t/p/original/cKvDv2LpwVEqbdXWoQl4XgGN6le.jpg",
@@ -30,7 +52,7 @@ let boxOfficeData = {
     },
     {
       "id": 1368337,
-      "rank": 2,
+      "rank": 3,
       "title": "The Odyssey",
       "year": 2026,
       "releaseDate": "2026-07-17",
@@ -41,8 +63,8 @@ let boxOfficeData = {
       ],
       "director": "Christopher Nolan",
       "rating": 8,
-      "voteCount": 5404,
-      "popularity": 499.7,
+      "voteCount": 5669,
+      "popularity": 274.2,
       "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
       "posterPath": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
       "backdropPath": "https://image.tmdb.org/t/p/original/c7btGYblBnfAaw713WvFM0Kimc7.jpg",
@@ -51,71 +73,8 @@ let boxOfficeData = {
       "revenue": 1804589435
     },
     {
-      "id": 1263337,
-      "rank": 3,
-      "title": "Heart of the Beast",
-      "year": 2026,
-      "releaseDate": "2026-09-23",
-      "genre": [
-        "Adventure",
-        "Thriller"
-      ],
-      "director": "David Ayer",
-      "rating": 7.8,
-      "voteCount": 1172,
-      "popularity": 391.4,
-      "overview": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
-      "posterPath": "https://image.tmdb.org/t/p/w500/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
-      "runtime": 102,
-      "budget": 82000000,
-      "revenue": 192931039
-    },
-    {
-      "id": 1300968,
-      "rank": 4,
-      "title": "The Hunger Games: Sunrise on the Reaping",
-      "year": 2026,
-      "releaseDate": "2026-11-18",
-      "genre": [
-        "Science Fiction",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Francis Lawrence",
-      "rating": 7.8,
-      "voteCount": 269,
-      "popularity": 383.3,
-      "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-      "posterPath": "https://image.tmdb.org/t/p/w500/jNcZH8yplxttRlf0wwqfGGMKHxX.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
-      "runtime": 159,
-      "budget": 185000000,
-      "revenue": 225000000
-    },
-    {
-      "id": 1400837,
-      "rank": 5,
-      "title": "Other Mommy",
-      "year": 2026,
-      "releaseDate": "2026-10-09",
-      "genre": [
-        "Horror"
-      ],
-      "director": "Rob Savage",
-      "rating": 6.5,
-      "voteCount": 599,
-      "popularity": 316.6,
-      "overview": "Young Bela forms a relationship with a sinister entity in her home that looks uncannily like her own mother, drawing her into a terrifying and increasingly dark world.",
-      "posterPath": "https://image.tmdb.org/t/p/w500/fGRNCssTRrhYZxNzykGGCoMsAVq.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/smZ8BT4Vzw4iCEppTLCnN8jNYtn.jpg",
-      "runtime": 93,
-      "budget": 18000000,
-      "revenue": 120942000
-    },
-    {
       "id": 969681,
-      "rank": 6,
+      "rank": 4,
       "title": "Spider-Man: Brand New Day",
       "year": 2026,
       "releaseDate": "2026-07-29",
@@ -126,18 +85,126 @@ let boxOfficeData = {
       ],
       "director": "Destin Daniel Cretton",
       "rating": 8.5,
-      "voteCount": 7074,
-      "popularity": 310,
+      "voteCount": 7222,
+      "popularity": 274,
       "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
       "posterPath": "https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
+      "backdropPath": "https://image.tmdb.org/t/p/original/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
       "runtime": 145,
       "budget": 225000000,
-      "revenue": 2523147515
+      "revenue": 2523911242
+    },
+    {
+      "id": 1003596,
+      "rank": 5,
+      "title": "Avengers: Doomsday",
+      "year": 2026,
+      "releaseDate": "2026-12-16",
+      "genre": [
+        "Science Fiction",
+        "Action",
+        "Adventure"
+      ],
+      "director": "Joe Russo",
+      "rating": 0,
+      "voteCount": 0,
+      "popularity": 263.1,
+      "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+      "posterPath": "https://image.tmdb.org/t/p/w500/1zqWkLwC1zLBBBtIWzmkmWeMWnT.jpg",
+      "backdropPath": "https://image.tmdb.org/t/p/original/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+      "runtime": 151,
+      "budget": 0,
+      "revenue": 0
+    },
+    {
+      "id": 801688,
+      "rank": 6,
+      "title": "Kalki 2898-AD",
+      "year": 2024,
+      "releaseDate": "2024-06-27",
+      "genre": [
+        "Drama",
+        "Action",
+        "Fantasy",
+        "Science Fiction"
+      ],
+      "director": "Nag Ashwin",
+      "rating": 6.4,
+      "voteCount": 217,
+      "popularity": 249.4,
+      "overview": "In the year 2898 AD, around 6000 years after Kurukshetra war, Ashwatthama gears up for his final battle of redemption at the sign of hope in a dystopian world and Bhairava, a wisecracking and self-interested bounty hunter, tired of the perilous life becomes the hurdle in the process.",
+      "posterPath": "https://image.tmdb.org/t/p/w500/xRKmgcRUpjDubuWdHWpnXsdytY5.jpg",
+      "backdropPath": "https://image.tmdb.org/t/p/original/seAIZLEq2Il2psjMUREDbSdRmbu.jpg",
+      "runtime": 176,
+      "budget": 75000000,
+      "revenue": 141000000
+    },
+    {
+      "id": 1153576,
+      "rank": 7,
+      "title": "Street Fighter",
+      "year": 2026,
+      "releaseDate": "2026-10-16",
+      "genre": [
+        "Action",
+        "Fantasy"
+      ],
+      "director": "Kitao Sakurai",
+      "rating": 6.5,
+      "voteCount": 414,
+      "popularity": 213.1,
+      "overview": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury. But behind this battle royale lies a deadly conspiracy that forces them to face off against each other and the demons of their past. And if they don't, it's GAME OVER!",
+      "posterPath": "https://image.tmdb.org/t/p/w500/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
+      "backdropPath": "https://image.tmdb.org/t/p/original/zDE9hd1SG9695YncbZGjSf7Z9Jk.jpg",
+      "runtime": 120,
+      "budget": 82000000,
+      "revenue": 102369567
+    },
+    {
+      "id": 1263337,
+      "rank": 8,
+      "title": "Heart of the Beast",
+      "year": 2026,
+      "releaseDate": "2026-09-23",
+      "genre": [
+        "Adventure",
+        "Thriller"
+      ],
+      "director": "David Ayer",
+      "rating": 7.9,
+      "voteCount": 1336,
+      "popularity": 207.8,
+      "overview": "After a harrowing plane crash, Special Forces officer James Belmont and his combat dog, Odin, find themselves stranded deep in the Alaskan wilderness. Together, they are forced into a brutal fight for survival against the elements.",
+      "posterPath": "https://image.tmdb.org/t/p/w500/6sYemVUn79UPKz1ZsSG6kPU4RVy.jpg",
+      "backdropPath": "https://image.tmdb.org/t/p/original/yE766yhgg98tKwTKd8CyNvAtmn6.jpg",
+      "runtime": 102,
+      "budget": 82000000,
+      "revenue": 192931039
+    },
+    {
+      "id": 1741617,
+      "rank": 9,
+      "title": "Hansel & Gretel's Halloween",
+      "year": 2026,
+      "releaseDate": "2026-08-01",
+      "genre": [
+        "Horror",
+        "Fantasy"
+      ],
+      "director": "Marcus Mallard",
+      "rating": 6.8,
+      "voteCount": 9,
+      "popularity": 170.3,
+      "overview": "On Halloween night, six teens enter a candy-coated labyrinth from the tale of Hansel and Gretel, where a deadly Witch turns temptation into traps-and resisting the sweetest lure is their only way out.",
+      "posterPath": "https://image.tmdb.org/t/p/w500/taNnBPN5FrJqYxsiJIqAL0KhqZ.jpg",
+      "backdropPath": "https://image.tmdb.org/t/p/original/mX6cdV5VOddthRJGmpengU9Wsjo.jpg",
+      "runtime": 94,
+      "budget": 0,
+      "revenue": 0
     },
     {
       "id": 1423191,
-      "rank": 7,
+      "rank": 10,
       "title": "Resident Evil",
       "year": 2026,
       "releaseDate": "2026-09-18",
@@ -148,80 +215,14 @@ let boxOfficeData = {
       ],
       "director": "Zach Cregger",
       "rating": 7.5,
-      "voteCount": 2512,
-      "popularity": 288.3,
+      "voteCount": 2685,
+      "popularity": 156.8,
       "overview": "Medical courier Bryan unwittingly finds himself fighting for survival as one fateful, horrifying night collapses around him in chaos.",
       "posterPath": "https://image.tmdb.org/t/p/w500/gAgWJhUSQWCgtKR8170nMkYlBda.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
-      "runtime": 94,
+      "backdropPath": "https://image.tmdb.org/t/p/original/vqNSvCFknXObgqn7nOFrJVEeGht.jpg",
+      "runtime": 95,
       "budget": 75000000,
-      "revenue": 416368178
-    },
-    {
-      "id": 1058424,
-      "rank": 8,
-      "title": "Hope",
-      "year": 2026,
-      "releaseDate": "2026-09-25",
-      "genre": [
-        "Science Fiction",
-        "Mystery",
-        "Action"
-      ],
-      "director": "Na Hong-jin",
-      "rating": 6.9,
-      "voteCount": 767,
-      "popularity": 227.6,
-      "overview": "In the remote South Korean village of Hope Harbor, police chief Bum-seok and officer Sung-ae are called to investigate a mysterious creature wreaking havoc on the community. But all is not as it seems, and perceptions can be misleading. What begins as ignorance plants the seed of disaster, escalating through human conflict into a tragedy of cosmic proportions.",
-      "posterPath": "https://image.tmdb.org/t/p/w500/6VY1ZKgpsc8CfGsQcCGiYEgHdH0.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/qqHFLg90IUSoTmSMpKOOW5RyqN3.jpg",
-      "runtime": 157,
-      "budget": 46000000,
-      "revenue": 49456866
-    },
-    {
-      "id": 1616687,
-      "rank": 9,
-      "title": "Never Surrender",
-      "year": 2026,
-      "releaseDate": "2026-11-12",
-      "genre": [
-        "Action",
-        "Crime",
-        "Thriller"
-      ],
-      "director": "Sidharta Tata",
-      "rating": 6.9,
-      "voteCount": 78,
-      "popularity": 201.1,
-      "overview": "When a deadly gang descends on his remote home, a guilt-ridden veteran and the estranged grandchildren he barely knows must unite to survive.",
-      "posterPath": "https://image.tmdb.org/t/p/w500/hKROmLddpzpjkxKKVFYFRAOXX1b.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/bjt53Hjqwl9VrtJkDv39GwmE1QN.jpg",
-      "runtime": 140,
-      "budget": 0,
-      "revenue": 0
-    },
-    {
-      "id": 1507696,
-      "rank": 10,
-      "title": "Apocalypse Z: New World",
-      "year": 2026,
-      "releaseDate": "2026-10-09",
-      "genre": [
-        "Action",
-        "Thriller",
-        "Horror"
-      ],
-      "director": "Carles Torrens",
-      "rating": 6.2,
-      "voteCount": 260,
-      "popularity": 184.1,
-      "overview": "The Canary Islands have become Europe’s last refuge following the outbreak of the TSJ virus. When a special mission sets out for the mainland in search of vital supplies, Roberto joins the team with questionable intentions. The dangerous operation turns into a desperate race for survival, and Roberto and his companions find themselves caught between hordes of infected and divided loyalties.",
-      "posterPath": "https://image.tmdb.org/t/p/w500/wXln4DUrwcyjcFPwgQxFPYTlG1Z.jpg",
-      "backdropPath": "https://image.tmdb.org/t/p/original/o3XwuDUj0n8qnK91p6q8LKfr6rj.jpg",
-      "runtime": 96,
-      "budget": 0,
-      "revenue": 0
+      "revenue": 420262875
     }
   ]
 };
