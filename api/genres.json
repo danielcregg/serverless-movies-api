@@ -2,46 +2,46 @@
   {
     "id": 1,
     "name": "Action",
-    "description": "Action films feature high energy, big-budget physical stunts and chases."
+    "description": "Fast-paced films built around fights, chases, stunts and explosions."
   },
   {
     "id": 2,
     "name": "Drama",
-    "description": "Drama films are serious presentations or stories with settings or life situations that portray realistic characters."
+    "description": "Character-driven stories about realistic people and emotional conflict."
   },
   {
     "id": 3,
     "name": "Crime",
-    "description": "Crime films are developed around the sinister actions of criminals or gangsters."
+    "description": "Stories about criminals, detectives and the people caught between them."
   },
   {
     "id": 4,
     "name": "Sci-Fi",
-    "description": "Science fiction films feature futuristic or scientifically based themes."
+    "description": "Films that explore science, technology, space or possible futures."
   },
   {
     "id": 5,
     "name": "Thriller",
-    "description": "Thriller films are designed to hold your attention and keep you on the edge of your seat."
+    "description": "Suspenseful films that keep the audience on edge until the end."
   },
   {
     "id": 6,
     "name": "Romance",
-    "description": "Romance films focus on passion, emotion, and the romantic involvement of the main characters."
+    "description": "Stories centred on love and relationships."
   },
   {
     "id": 7,
     "name": "Adventure",
-    "description": "Adventure films are exciting stories with new experiences or exotic locales."
+    "description": "Journeys, quests and expeditions, often to unfamiliar places."
   },
   {
     "id": 8,
     "name": "Fantasy",
-    "description": "Fantasy films are films that belong to the fantasy genre with fantastic themes."
+    "description": "Films set in imaginary worlds full of magic or mythical creatures."
   },
   {
     "id": 9,
     "name": "Biography",
-    "description": "Biography films are based on the life story of a real person."
+    "description": "Films based on the life of a real person."
   }
 ]

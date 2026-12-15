@@ -1,145 +1,77 @@
-const https = require('https');
-const fs = require('fs');
-const path = require('path');
+// Fetches the 10 most popular films showing in Irish cinemas from TMDB
+// and writes them to api/boxoffice.json.
+//
+// GitHub Actions runs this every Monday (.github/workflows/update-boxoffice.yml).
+// To run it yourself: TMDB_API_KEY=your-key npm run update-boxoffice
+// Get a free key at https://www.themoviedb.org/settings/api
 
-/**
- * Fetches Irish box office data from The Movie Database (TMDB) API
- * Note: You'll need to set TMDB_API_KEY as a GitHub secret
- * Get your free API key at: https://www.themoviedb.org/settings/api
- */
+const fs = require('node:fs');
+const path = require('node:path');
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY;
-const REGION = 'IE'; // Ireland
+const API_KEY = process.env.TMDB_API_KEY;
+const REGION = 'IE';
+const OUTPUT_FILE = path.join(__dirname, '..', 'api', 'boxoffice.json');
 
-function fetchData(url) {
-  return new Promise((resolve, reject) => {
-    https.get(url, (res) => {
-      let data = '';
-      res.on('data', (chunk) => data += chunk);
-      res.on('end', () => {
-        try {
-          resolve(JSON.parse(data));
-        } catch (e) {
-          reject(e);
-        }
-      });
-    }).on('error', reject);
-  });
+/** Calls the TMDB API. The key is never printed, even in error messages. */
+async function tmdb(endpoint, params = {}) {
+  const url = new URL(`https://api.themoviedb.org/3${endpoint}`);
+  url.search = new URLSearchParams({ api_key: API_KEY, language: 'en-US', ...params });
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`TMDB ${endpoint} returned ${res.status} ${res.statusText}`);
+  }
+  return res.json();
 }
 
-async function getIrishBoxOffice() {
-  try {
-    if (!TMDB_API_KEY) {
-      throw new Error('TMDB_API_KEY environment variable is not set');
-    }
+const round1 = (n) => Math.round(n * 10) / 10;
 
-    console.log('Fetching Irish box office data...');
-    
-    // Get popular movies in Ireland
-    const url = `https://api.themoviedb.org/3/movie/popular?api_key=${TMDB_API_KEY}&region=${REGION}&language=en-US&page=1`;
-    const data = await fetchData(url);
-    
-    if (!data.results || data.results.length === 0) {
-      throw new Error('No movies found');
-    }
+async function main() {
+  if (!API_KEY) {
+    throw new Error('Set the TMDB_API_KEY environment variable first');
+  }
 
-    // Get top 10 and fetch additional details for each
-    const top10 = data.results.slice(0, 10);
-    
-    const boxOfficeMovies = await Promise.all(
-      top10.map(async (movie, index) => {
-        // Fetch movie details for more information
-        const detailUrl = `https://api.themoviedb.org/3/movie/${movie.id}?api_key=${TMDB_API_KEY}&language=en-US`;
-        const details = await fetchData(detailUrl);
-        
-        // Fetch credits for director info
-        const creditsUrl = `https://api.themoviedb.org/3/movie/${movie.id}/credits?api_key=${TMDB_API_KEY}`;
-        const credits = await fetchData(creditsUrl);
-        const director = credits.crew.find(person => person.job === 'Director');
-        
-        return {
-          id: movie.id,
-          rank: index + 1,
-          title: movie.title,
-          year: movie.release_date ? new Date(movie.release_date).getFullYear() : null,
-          releaseDate: movie.release_date,
-          genre: details.genres.map(g => g.name),
-          director: director ? director.name : 'Unknown',
-          rating: Math.round(movie.vote_average * 10) / 10,
-          voteCount: movie.vote_count,
-          popularity: Math.round(movie.popularity * 10) / 10,
-          overview: movie.overview,
-          posterPath: movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : null,
-          backdropPath: movie.backdrop_path ? `https://image.tmdb.org/t/p/original${movie.backdrop_path}` : null,
-          runtime: details.runtime,
-          budget: details.budget,
-          revenue: details.revenue
-        };
-      })
-    );
+  // Films currently showing in Irish cinemas, most popular first.
+  const nowPlaying = await tmdb('/movie/now_playing', { region: REGION, page: 1 });
+  const top10 = nowPlaying.results
+    .sort((a, b) => b.popularity - a.popularity)
+    .slice(0, 10);
+  if (top10.length === 0) {
+    throw new Error('TMDB returned no films');
+  }
 
+  const movies = await Promise.all(top10.map(async (film, index) => {
+    const details = await tmdb(`/movie/${film.id}`, { append_to_response: 'credits' });
+    const director = details.credits.crew.find((person) => person.job === 'Director');
     return {
-      lastUpdated: new Date().toISOString(),
-      region: 'Ireland',
-      source: 'The Movie Database (TMDB)',
-      movies: boxOfficeMovies
+      rank: index + 1,
+      id: film.id,
+      title: film.title,
+      year: film.release_date ? Number(film.release_date.slice(0, 4)) : null,
+      releaseDate: film.release_date || null,
+      genres: details.genres.map((g) => g.name),
+      director: director ? director.name : 'Unknown',
+      rating: round1(film.vote_average),
+      voteCount: film.vote_count,
+      popularity: round1(film.popularity),
+      runtime: details.runtime || null,
+      description: film.overview,
+      posterUrl: film.poster_path ? `https://image.tmdb.org/t/p/w500${film.poster_path}` : null,
     };
+  }));
 
-  } catch (error) {
-    console.error('Error fetching box office data:', error.message);
-    throw error;
-  }
+  const data = {
+    lastUpdated: new Date().toISOString(),
+    region: 'Ireland',
+    source: 'The Movie Database (TMDB)',
+    movies,
+  };
+  fs.writeFileSync(OUTPUT_FILE, JSON.stringify(data, null, 2) + '\n');
+
+  console.log(`Updated ${path.relative(process.cwd(), OUTPUT_FILE)} at ${data.lastUpdated}`);
+  movies.slice(0, 3).forEach((m) => console.log(`${m.rank}. ${m.title} (${m.year}), rating ${m.rating}`));
 }
 
-async function updateBoxOfficeData() {
-  try {
-    const boxOfficeData = await getIrishBoxOffice();
-    
-    // Save to api folder (for GitHub Pages)
-    const apiDir = path.join(__dirname, '..', 'api');
-    if (!fs.existsSync(apiDir)) {
-      fs.mkdirSync(apiDir, { recursive: true });
-    }
-    
-    const apiFilePath = path.join(apiDir, 'boxoffice.json');
-    fs.writeFileSync(apiFilePath, JSON.stringify(boxOfficeData, null, 2));
-    console.log('✅ Updated api/boxoffice.json for GitHub Pages');
-    
-    // Save to api-server/data folder (for Vercel)
-    const serverDataDir = path.join(__dirname, '..', 'api-server', 'data');
-    if (!fs.existsSync(serverDataDir)) {
-      fs.mkdirSync(serverDataDir, { recursive: true });
-    }
-    
-    const serverFilePath = path.join(serverDataDir, 'boxoffice.js');
-    const serverContent = `// Auto-generated box office data
-// Last updated: ${boxOfficeData.lastUpdated}
-
-let boxOfficeData = ${JSON.stringify(boxOfficeData, null, 2)};
-
-module.exports = { boxOfficeData };
-`;
-    fs.writeFileSync(serverFilePath, serverContent);
-    console.log('✅ Updated api-server/data/boxoffice.js for Vercel');
-    
-    console.log(`\n🎬 Successfully updated Irish Box Office Top 10!`);
-    console.log(`Last updated: ${boxOfficeData.lastUpdated}`);
-    console.log(`\nTop 3 movies:`);
-    boxOfficeData.movies.slice(0, 3).forEach(movie => {
-      console.log(`${movie.rank}. ${movie.title} (${movie.year}) - Rating: ${movie.rating}`);
-    });
-    
-    return boxOfficeData;
-    
-  } catch (error) {
-    console.error('❌ Failed to update box office data:', error.message);
-    process.exit(1);
-  }
-}
-
-// Run if executed directly
-if (require.main === module) {
-  updateBoxOfficeData();
-}
-
-module.exports = { updateBoxOfficeData, getIrishBoxOffice };
+main().catch((err) => {
+  console.error(`Box office update failed: ${err.message}`);
+  process.exit(1);
+});

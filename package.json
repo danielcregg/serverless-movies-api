@@ -1,21 +1,12 @@
 {
-  "name": "public-hosted-api",
-  "version": "1.0.0",
-  "description": "A simple movies API hosted on GitHub Pages and Vercel",
-  "main": "api-server/movies.js",
-  "scripts": {
-    "build": "echo 'No build needed for serverless functions'",
-    "update-boxoffice": "node scripts/update-boxoffice.js"
-  },
-  "keywords": [
-    "api",
-    "movies",
-    "rest",
-    "vercel",
-    "serverless"
-  ],
-  "author": "",
+  "name": "serverless-movies-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A free practice movies REST API for learning: Vercel serverless functions plus a static copy on GitHub Pages",
   "license": "MIT",
-  "dependencies": {},
-  "devDependencies": {}
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test",
+    "update-boxoffice": "node scripts/update-boxoffice.js"
+  }
 }

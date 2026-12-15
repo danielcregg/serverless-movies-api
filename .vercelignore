@@ -1,3 +1,5 @@
-api/*.json
-package-lock.json
+# Not needed on Vercel. The JSON data in api/ and the helpers in lib/ must stay.
+.github
+scripts
+test
 node_modules

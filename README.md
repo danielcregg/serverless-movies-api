@@ -1,109 +1,189 @@
 # Serverless Movies API
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
+A free REST API for practising HTTP requests and JSON. No sign-up, no API key and no rate limit.
 
-A free, publicly accessible movies REST API with two deployment options: static JSON via GitHub Pages and a full dynamic CRUD API via Vercel serverless functions.
-
-## Overview
-
-This project provides a lightweight movies API designed for learning, prototyping, and portfolio projects. It ships with curated movie data, genre listings, and an auto-updating Irish box office feed powered by TMDB. The GitHub Pages deployment serves read-only JSON files, while the Vercel deployment exposes full RESTful CRUD endpoints with filtering, searching, and sorting capabilities.
-
-## Features
-
-- **Dual deployment** -- static read-only API on GitHub Pages and dynamic CRUD API on Vercel
-- **Full CRUD operations** -- create, read, update, and delete movies and genres (Vercel)
-- **Query parameters** -- filter by genre, year, and minimum rating
-- **Search** -- full-text search across titles, descriptions, and directors
-- **Sorting** -- sort by any field in ascending or descending order
-- **Irish Box Office** -- auto-updated weekly with real data from TMDB
-- **CORS enabled** -- accessible from any frontend application
-- **No authentication required** -- free and open for public use
-
-## Prerequisites
-
-- **Node.js 18+** (for local development and Vercel functions)
-- **Git** for cloning the repository
-- A **Vercel** account (optional, for dynamic API deployment)
-- A **GitHub** account with Pages enabled (optional, for static deployment)
-
-## Getting Started
-
-### Installation
+**Base URL:** https://serverless-movies-api.vercel.app
 
 ```bash
-git clone https://github.com/danielcregg/serverless-movies-api.git
-cd serverless-movies-api
+curl https://serverless-movies-api.vercel.app/api/movies/1
 ```
 
-### Usage
-
-#### GitHub Pages (Static API -- Read Only)
-
-Enable GitHub Pages in your repository settings (source: `main` branch), then access:
-
-```
-GET /api/movies.json    # All movies
-GET /api/genres.json    # All genres
-GET /api/boxoffice.json # Irish box office (updated weekly)
-```
-
-#### Vercel (Dynamic API -- Full CRUD)
-
-Deploy to Vercel by importing the repository, then use the full REST API:
-
-```
-GET    /api/movies            # List all movies
-GET    /api/movies/1          # Get movie by ID
-GET    /api/movies?genre=Action&minRating=8.5  # Filter movies
-POST   /api/movies            # Add a new movie
-PUT    /api/movies/1          # Update a movie
-DELETE /api/movies/1          # Delete a movie
-
-GET    /api/genres            # List all genres
-GET    /api/boxoffice         # Irish box office top 10
+```json
+{
+  "id": 1,
+  "title": "The Shawshank Redemption",
+  "year": 1994,
+  "genres": ["Drama"],
+  "director": "Frank Darabont",
+  "rating": 9.3,
+  "description": "A banker serving a life sentence for a murder he did not commit forms a lasting friendship with a fellow prisoner while quietly planning his future."
+}
 ```
 
-**Example -- Fetch all movies:**
+> **Practice API: changes are not saved.** `POST`, `PUT`, `PATCH` and `DELETE` check your request and send back exactly the response a real API would (status code, headers and JSON), but the data never changes. Every user always sees the same 10 movies, so you can't break anything for anyone else.
 
-```javascript
-fetch('https://your-project.vercel.app/api/movies')
-  .then(res => res.json())
-  .then(data => console.log(data));
+## Endpoints
+
+| Method | Path | What it does | Success |
+|---|---|---|---|
+| `GET` | `/api/movies` | List all movies (filter and sort with the query parameters below) | `200` |
+| `GET` | `/api/movies/{id}` | Get one movie | `200` |
+| `POST` | `/api/movies` | Add a movie | `201` + `Location` header |
+| `PUT` | `/api/movies/{id}` | Replace a movie (send every required field) | `200` |
+| `PATCH` | `/api/movies/{id}` | Change some fields of a movie | `200` |
+| `DELETE` | `/api/movies/{id}` | Delete a movie | `200` |
+| `GET` | `/api/genres` | List all genres | `200` |
+| `GET` | `/api/genres/{id}` | Get one genre (`POST`, `PUT`, `PATCH` and `DELETE` work as for movies) | `200` |
+| `GET` | `/api/boxoffice` | The 10 most popular films showing in Irish cinemas this week | `200` |
+| `GET` | `/api/boxoffice/{rank}` | One film by chart position, e.g. `/api/boxoffice/1` | `200` |
+
+### Query parameters
+
+`/api/movies` and `/api/boxoffice` accept these, in any combination:
+
+| Parameter | Example | Meaning |
+|---|---|---|
+| `genre` | `?genre=Drama` | Only movies with this genre (not case sensitive) |
+| `year` | `?year=1994` | Only movies from this year |
+| `minRating` | `?minRating=8.8` | Only movies rated at least this |
+| `search` | `?search=nolan` | Text in the title, director or description |
+| `sortBy` | `?sortBy=rating` | Movies: `id`, `title`, `year`, `rating`, `director`. Box office: `rank`, `title`, `year`, `rating`, `popularity` |
+| `order` | `?order=desc` | `asc` (default) or `desc` |
+
+Example: `/api/movies?genre=Crime&sortBy=rating&order=desc`
+
+### Sending a movie
+
+`POST` and `PUT` need `title`, `year` and `director`. `PATCH` needs at least one field. Send the header `Content-Type: application/json`.
+
+| Field | Type | Rules |
+|---|---|---|
+| `title` | text | required |
+| `year` | whole number | required, 1888 to 2100 |
+| `director` | text | required |
+| `genres` | list of text | optional, default `[]` |
+| `rating` | number | optional, 0 to 10, default `0` |
+| `description` | text | optional, default `""` |
+
+The server chooses the `id`; any `id` you send is ignored, and so are unknown fields.
+
+### Status codes
+
+Every response is JSON. Errors look like `{"error": "Movie 99 not found"}`.
+
+| Code | When |
+|---|---|
+| `200 OK` | The request worked |
+| `201 Created` | `POST` worked; the `Location` header holds the new movie's URL |
+| `400 Bad Request` | Bad JSON, a missing or wrong field, a bad query parameter, or an ID that isn't a positive whole number |
+| `404 Not Found` | No movie, genre or film with that ID or rank |
+| `405 Method Not Allowed` | That method isn't supported on that path; the `Allow` header lists the ones that are |
+| `415 Unsupported Media Type` | The body wasn't sent with `Content-Type: application/json` |
+
+## Example in Java
+
+Java 15 or later (for the `"""` text block), no libraries needed:
+
+```java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        HttpClient client = HttpClient.newHttpClient();
+
+        // GET one movie
+        HttpRequest get = HttpRequest.newBuilder()
+                .uri(URI.create("https://serverless-movies-api.vercel.app/api/movies/1"))
+                .build();
+        HttpResponse<String> response = client.send(get, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+
+        // POST a new movie
+        String json = """
+                {"title": "Brooklyn", "year": 2015, "director": "John Crowley", "genres": ["Drama"]}
+                """;
+        HttpRequest post = HttpRequest.newBuilder()
+                .uri(URI.create("https://serverless-movies-api.vercel.app/api/movies"))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+        HttpResponse<String> created = client.send(post, HttpResponse.BodyHandlers.ofString());
+        System.out.println(created.statusCode());                                    // 201
+        System.out.println(created.headers().firstValue("Location").orElse("none")); // /api/movies/11
+    }
+}
 ```
 
-**Example -- Add a movie:**
+To turn the JSON into Java objects, a record with matching field names works with [Gson](https://github.com/google/gson) 2.10 or later:
 
-```javascript
-fetch('https://your-project.vercel.app/api/movies', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    title: 'New Movie',
-    year: 2024,
-    director: 'Director Name',
-    genre: ['Action'],
-    rating: 8.5,
-    description: 'Movie description'
-  })
-})
-  .then(res => res.json())
-  .then(data => console.log(data));
+```java
+record Movie(int id, String title, int year, List<String> genres,
+             String director, double rating, String description) {}
+
+// body of GET /api/movies, which is a JSON array
+Movie[] movies = new Gson().fromJson(response.body(), Movie[].class);
 ```
 
-For detailed Vercel setup instructions, see [VERCEL_SETUP.md](VERCEL_SETUP.md). For Irish box office configuration, see [BOXOFFICE_SETUP.md](BOXOFFICE_SETUP.md).
+Box office films use the same field names plus a few extra ones (`rank`, `releaseDate`, `voteCount`, `popularity`, `runtime`, `posterUrl`), so the same `Movie` record can read them too. Gson ignores fields that the record doesn't have.
 
-## Tech Stack
+## Static copy on GitHub Pages
 
-- **Language:** JavaScript (Node.js)
-- **Serverless Platform:** Vercel
-- **Static Hosting:** GitHub Pages
-- **CI/CD:** GitHub Actions (weekly box office updates)
-- **External API:** TMDB (The Movie Database)
+The same data is also published as plain JSON files. They are read-only, with no query parameters or single-item URLs, but they keep working even if Vercel is down:
+
+- https://danielcregg.github.io/serverless-movies-api/api/movies.json
+- https://danielcregg.github.io/serverless-movies-api/api/genres.json
+- https://danielcregg.github.io/serverless-movies-api/api/boxoffice.json
+
+## How it works
+
+```text
+api/
+  movies.json            the data (GitHub Pages also publishes it as-is)
+  genres.json
+  boxoffice.json         updated every Monday by GitHub Actions
+  movies/index.js        GET, POST     /api/movies
+  movies/[id].js         GET, PUT, PATCH, DELETE   /api/movies/{id}
+  genres/index.js, genres/[id].js
+  boxoffice/index.js, boxoffice/[rank].js
+lib/
+  http.js                CORS, JSON responses, errors, reading the request body
+  movies.js              movie validation, filtering and sorting
+  genres.js              genre validation
+scripts/
+  dev-server.js          runs the API locally
+  update-boxoffice.js    fetches the box office data from TMDB
+test/
+  api.test.js            tests for every endpoint
+```
+
+Vercel turns each file in `api/` into a serverless function. A file name in square brackets, such as `[id].js`, matches any value in that part of the URL, so `/api/movies/7` runs `api/movies/[id].js`.
+
+## Run it locally
+
+Needs Node.js 18 or later. There are no dependencies to install.
+
+```bash
+npm run dev    # http://localhost:3000/api/movies
+npm test       # tests every endpoint
+```
+
+## Deploy your own copy
+
+1. Fork this repository.
+2. In [Vercel](https://vercel.com), choose **Add New → Project**, import the fork and click **Deploy**. No settings need changing.
+3. For the static copy, turn on GitHub Pages under **Settings → Pages** (branch `main`, folder `/`).
+4. For the weekly box office update, get a free key at [themoviedb.org](https://www.themoviedb.org/settings/api) and add it under **Settings → Secrets and variables → Actions** as `TMDB_API_KEY`. The **Update box office** workflow runs every Monday at 09:00 UTC; you can also run it from the **Actions** tab.
+
+## Data sources
+
+The box office list comes from [The Movie Database (TMDB)](https://www.themoviedb.org/): the 10 most popular films currently showing in Irish cinemas.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)

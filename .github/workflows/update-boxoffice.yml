@@ -1,50 +1,39 @@
-name: Update Irish Box Office
+name: Update box office
 
 on:
-  # Run every Monday at 9:00 AM UTC (10:00 AM Irish time)
   schedule:
-    - cron: '0 9 * * 1'
-  
-  # Allow manual trigger
-  workflow_dispatch:
+    - cron: '0 9 * * 1' # every Monday at 09:00 UTC
+  workflow_dispatch: # or run it by hand from the Actions tab
 
 permissions:
   contents: write
 
 jobs:
-  update-boxoffice:
+  update:
     runs-on: ubuntu-latest
-    
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          node-version: '18'
-      
-      - name: Fetch Irish Box Office Data
+          node-version: 24
+
+      - name: Fetch films showing in Irish cinemas from TMDB
+        run: npm run update-boxoffice
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      - name: Check the API still works with the new data
+        run: npm test
+
+      - name: Commit the new data if it changed
         run: |
-          echo "🎬 Fetching Irish Box Office Top 10..."
-          node scripts/update-boxoffice.js
-      
-      - name: Check for changes
-        id: changes
-        run: |
-          git diff --quiet || echo "changed=true" >> $GITHUB_OUTPUT
-      
-      - name: Commit and push if changed
-        if: steps.changes.outputs.changed == 'true'
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add api/boxoffice.json api-server/data/boxoffice.js
-          git commit -m "🎬 Update Irish Box Office - $(date +'%Y-%m-%d')"
+          if git diff --quiet api/boxoffice.json; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api/boxoffice.json
+          git commit -m "Update box office data for $(date -u +%Y-%m-%d)"
           git push
-      
-      - name: No changes
-        if: steps.changes.outputs.changed != 'true'
-        run: echo "📊 No changes in box office data"

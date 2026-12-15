@@ -1,13 +1,10 @@
-# GitHub Pages configuration
-# This enables GitHub Pages and ensures proper handling of JSON files
-
-include:
-  - api
-
-# Ensure JSON files are served with correct MIME type
-defaults:
-  -
-    scope:
-      path: "api"
-    values:
-      layout: none
+# GitHub Pages builds the main branch with Jekyll.
+# It publishes index.html and the read-only JSON files in api/ (e.g. /api/movies.json).
+# The folders below are only used by Vercel or for development.
+exclude:
+  - lib
+  - scripts
+  - test
+  - package.json
+  - vercel.json
+  - README.md
