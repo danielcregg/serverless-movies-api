@@ -1,27 +1,10 @@
 {
-  "lastUpdated": "2026-12-15T05:57:10.216Z",
+  "lastUpdated": "2026-12-15T16:42:51.479Z",
   "region": "Ireland",
   "source": "The Movie Database (TMDB)",
   "movies": [
     {
       "rank": 1,
-      "id": 1584720,
-      "title": "Recep Ivedik 8 - Part 1: On Tab",
-      "year": 2026,
-      "releaseDate": "2026-12-11",
-      "genres": [
-        "Comedy"
-      ],
-      "director": "Togan Gökbakar",
-      "rating": 5.1,
-      "voteCount": 14,
-      "popularity": 970.9,
-      "runtime": 88,
-      "description": "Nurullah’s coffeehouse is on the verge of closing under mounting unpaid tabs. When Recep learns that one of its biggest debtors, Hulusi, was fired and denied his retirement payment, he decides to step in. Taking Hulusi’s place, Recep becomes a security guard for the first time. His new job soon leads him into a string of funny, unexpected, and increasingly complicated adventures in every new role.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/ceBi43r8lBssQ59hFqWxzN1tJ0s.jpg"
-    },
-    {
-      "rank": 2,
       "id": 1003596,
       "title": "Avengers: Doomsday",
       "year": 2026,
@@ -32,124 +15,15 @@
         "Adventure"
       ],
       "director": "Joe Russo",
-      "rating": 7.9,
-      "voteCount": 42,
+      "rating": 7.5,
+      "voteCount": 43,
       "popularity": 771.8,
       "runtime": 152,
       "description": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
       "posterUrl": "https://image.tmdb.org/t/p/w500/bh2OuKvq19jBHsloUVCfPSZZw81.jpg"
     },
     {
-      "rank": 3,
-      "id": 1170608,
-      "title": "Dune: Part Three",
-      "year": 2026,
-      "releaseDate": "2026-12-18",
-      "genres": [
-        "Science Fiction",
-        "Adventure"
-      ],
-      "director": "Denis Villeneuve",
-      "rating": 5.6,
-      "voteCount": 38,
-      "popularity": 444.4,
-      "runtime": 151,
-      "description": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg"
-    },
-    {
-      "rank": 4,
-      "id": 1400940,
-      "title": "Clayface",
-      "year": 2026,
-      "releaseDate": "2026-10-19",
-      "genres": [
-        "Horror",
-        "Thriller",
-        "Science Fiction"
-      ],
-      "director": "James Watkins",
-      "rating": 7.7,
-      "voteCount": 1056,
-      "popularity": 209.6,
-      "runtime": 109,
-      "description": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/9l1NuFjel2j89hiuiJbsxfblqjy.jpg"
-    },
-    {
-      "rank": 5,
-      "id": 1368337,
-      "title": "The Odyssey",
-      "year": 2026,
-      "releaseDate": "2026-07-17",
-      "genres": [
-        "Adventure",
-        "Action",
-        "Fantasy"
-      ],
-      "director": "Christopher Nolan",
-      "rating": 8,
-      "voteCount": 6067,
-      "popularity": 162.4,
-      "runtime": 173,
-      "description": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg"
-    },
-    {
-      "rank": 6,
-      "id": 969681,
-      "title": "Spider-Man: Brand New Day",
-      "year": 2026,
-      "releaseDate": "2026-07-29",
-      "genres": [
-        "Science Fiction",
-        "Action",
-        "Adventure"
-      ],
-      "director": "Destin Daniel Cretton",
-      "rating": 8.4,
-      "voteCount": 7595,
-      "popularity": 201.7,
-      "runtime": 145,
-      "description": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg"
-    },
-    {
-      "rank": 7,
-      "id": 1515392,
-      "title": "Bad Day",
-      "year": 2026,
-      "releaseDate": "2026-12-11",
-      "genres": [
-        "Comedy"
-      ],
-      "director": "Jake Szymanski",
-      "rating": 6.1,
-      "voteCount": 122,
-      "popularity": 186.8,
-      "runtime": 103,
-      "description": "On one of the worst and wildest days of her life, single mom Joy fights to keep one little promise to her daughter.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/hlXud327TatyWD7gVWAQOMoiNoQ.jpg"
-    },
-    {
-      "rank": 8,
-      "id": 1301248,
-      "title": "Between 2 Families",
-      "year": 2026,
-      "releaseDate": "2026-12-03",
-      "genres": [
-        "Comedy"
-      ],
-      "director": "Ozan Açıktan",
-      "rating": 6.9,
-      "voteCount": 11,
-      "popularity": 125.1,
-      "runtime": 137,
-      "description": "Two families who first crossed paths amid the chaos of a wedding years ago find themselves caught up in chaos once again.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/IBJ6cot7bAAsq1TTnJmKMDffBT.jpg"
-    },
-    {
-      "rank": 9,
+      "rank": 2,
       "id": 1300968,
       "title": "The Hunger Games: Sunrise on the Reaping",
       "year": 2026,
@@ -161,31 +35,161 @@
       ],
       "director": "Francis Lawrence",
       "rating": 7.6,
-      "voteCount": 733,
+      "voteCount": 736,
       "popularity": 164.3,
       "runtime": 159,
       "description": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
       "posterUrl": "https://image.tmdb.org/t/p/w500/5ffVOGY3x3Sn3jovzvycJeizpks.jpg"
     },
     {
-      "rank": 10,
-      "id": 1481600,
-      "title": "Operation Kabul",
-      "year": 2025,
-      "releaseDate": "2025-11-20",
+      "rank": 3,
+      "id": 1437511,
+      "title": "How to Rob a Bank",
+      "year": 2026,
+      "releaseDate": "2026-11-13",
       "genres": [
         "Action",
-        "History",
-        "Drama",
-        "War"
+        "Crime",
+        "Thriller"
       ],
-      "director": "Zsombor Dyga",
-      "rating": 6.8,
-      "voteCount": 12,
-      "popularity": 124.5,
-      "runtime": 97,
-      "description": "A Hungarian doctor's story intertwines with soldiers' sacrificial fight and desperate refugees' escape from a war-torn city.",
-      "posterUrl": "https://image.tmdb.org/t/p/w500/p7OeCkNKNjaTvQud5YV1jdIqiwK.jpg"
+      "director": "David Leitch",
+      "rating": 6.7,
+      "voteCount": 228,
+      "popularity": 112.9,
+      "runtime": 126,
+      "description": "A crew of social media-savvy bank robbers broadcasts their daring heists, unaware that their growing viral fame has put them in the crosshairs of a veteran FBI agent and a brilliant software engineer. Despite the unlikely duo closing in, the crime ring pushes past their limits, putting everything on the line for their most ambitious heist yet.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ifYDZkr2qkHFz87TNVvlxajOxl5.jpg"
+    },
+    {
+      "rank": 4,
+      "id": 1402181,
+      "title": "Scene",
+      "year": 2026,
+      "releaseDate": "2026-11-06",
+      "genres": [
+        "Comedy",
+        "Thriller"
+      ],
+      "director": "Jithu Madhavan",
+      "rating": 7.6,
+      "voteCount": 44,
+      "popularity": 84.2,
+      "runtime": 149,
+      "description": "Inbaraj, a police officer, is forced to come back from retirement when a new case resembles one he closed years ago. This time, he must solve it with a chaotic and troublesome team. As they struggle to work together and deal with the twists and turns of the case, the investigation takes them on a chaotic and unpredictable ride.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg"
+    },
+    {
+      "rank": 5,
+      "id": 1765072,
+      "title": "You Can See Everything",
+      "year": 2026,
+      "releaseDate": "2026-11-20",
+      "genres": [
+        "Documentary"
+      ],
+      "director": "Nathan Fielder",
+      "rating": 8.3,
+      "voteCount": 548,
+      "popularity": 77.5,
+      "runtime": 175,
+      "description": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/mVh3qkw2NUFxWWyF0G1hg2Wh0K5.jpg"
+    },
+    {
+      "rank": 6,
+      "id": 1562642,
+      "title": "Ghost Soldier",
+      "year": 2026,
+      "releaseDate": "2026-11-27",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "director": "William Eubank",
+      "rating": 8.3,
+      "voteCount": 59,
+      "popularity": 68.1,
+      "runtime": 90,
+      "description": "Henry “Fitz” Fitzgerald has spent years living quietly off the grid, hiding from a past few people know anything about. But when a powerful foreign corporation moves into his hometown to seize his neighbors’ land for a massive payday, Fitz is forced to reveal who he really is: a former Special Forces soldier and advanced weapons developer. Armed with experimental technology, lethal combat skills, and an unwavering code of justice, Fitz wages a one-man war against an enemy that never saw him coming.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg"
+    },
+    {
+      "rank": 7,
+      "id": 656908,
+      "title": "Ramayana: Rise of a Legend",
+      "year": 2026,
+      "releaseDate": "2026-11-05",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Fantasy",
+        "Drama"
+      ],
+      "director": "Nitesh Tiwari",
+      "rating": 7.4,
+      "voteCount": 94,
+      "popularity": 51.9,
+      "runtime": 195,
+      "description": "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/vBQ7wks68OhJKlb3RnXSl2yXBXK.jpg"
+    },
+    {
+      "rank": 8,
+      "id": 1538497,
+      "title": "Hexed",
+      "year": 2026,
+      "releaseDate": "2026-11-27",
+      "genres": [
+        "Animation",
+        "Adventure",
+        "Fantasy",
+        "Family",
+        "Comedy"
+      ],
+      "director": "Jason Hand",
+      "rating": 6.5,
+      "voteCount": 120,
+      "popularity": 51.4,
+      "runtime": 103,
+      "description": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg"
+    },
+    {
+      "rank": 9,
+      "id": 1381071,
+      "title": "Godzilla Minus Zero",
+      "year": 2026,
+      "releaseDate": "2026-11-06",
+      "genres": [
+        "Science Fiction",
+        "Horror",
+        "Action"
+      ],
+      "director": "Takashi Yamazaki",
+      "rating": 7.6,
+      "voteCount": 366,
+      "popularity": 50.1,
+      "runtime": 135,
+      "description": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hSmIJluOJmTWvJs4d7kHRxjc8s8.jpg"
+    },
+    {
+      "rank": 10,
+      "id": 1567605,
+      "title": "Ebenezer",
+      "year": 2026,
+      "releaseDate": "2026-11-13",
+      "genres": [
+        "Fantasy",
+        "Comedy"
+      ],
+      "director": "Ti West",
+      "rating": 7.5,
+      "voteCount": 326,
+      "popularity": 38.1,
+      "runtime": 115,
+      "description": "An elderly miser embarks on a supernatural journey after visits from the ghost of his former business partner and the Spirits of Christmas Past, Present, and Yet to Come force him to confront his past and fight for a second chance at happiness.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/aIa9MXUMp0kfyVjD9AokUfaOsgA.jpg"
     }
   ]
 }
